@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligencia Artificial - Kraitt Clone</title>
+    <meta name="description"
+        content="Descubre el poder de la Inteligencia Artificial con nuestras cápsulas informativas.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    aspectRatio: {
+                        '16/9': '16 / 9',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Aspect Ratio Plugin Fix for Tailwind CDN if needed, but using custom utility or style is safer for CDN -->
+    <style>
+        .aspect-w-16 {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 */
+        }
+
+        .aspect-w-16 iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Dynamic Header -->
+    <div id="app-header"></div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Header Section -->
+        <section class="bg-gray-900 text-white py-20 relative overflow-hidden">
+            <div class="absolute inset-0 bg-brand-900 opacity-50"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Inteligencia Artificial</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Explora el futuro de la tecnología con nuestra
+                    sección educativa sobre IA.</p>
+            </div>
+        </section>
+
+        <!-- Tabs and Content Section -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Tabs Navigation -->
+                <div class="flex justify-center mb-12">
+                    <div class="inline-flex bg-gray-100 rounded-lg p-1 space-x-1">
+                        <button onclick="App.switchTab('capsules')" id="tab-capsules"
+                            class="px-6 py-2.5 rounded-md text-sm font-medium transition-all duration-200 bg-white text-brand-600 shadow-sm">
+                            Cápsulas IA
+                        </button>
+                        <button onclick="App.switchTab('news')" id="tab-news"
+                            class="px-6 py-2.5 rounded-md text-sm font-medium text-gray-500 hover:text-gray-900 transition-all duration-200">
+                            Noticias de IA
+                        </button>
+                        <button onclick="App.switchTab('infographics')" id="tab-infographics"
+                            class="px-6 py-2.5 rounded-md text-sm font-medium text-gray-500 hover:text-gray-900 transition-all duration-200">
+                            Infografías
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div id="content-area" class="min-h-[400px]">
+                    <!-- Default Content: AI Capsules -->
+                    <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Videos will be injected here by js/main.js -->
+                        <div class="col-span-full text-center py-12">
+                            <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600">
+                            </div>
+                            <p class="mt-2 text-gray-500">Cargando videos...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail View (Hidden by default) -->
+                <div id="detail-view" class="hidden container mx-auto px-4 py-8">
+                    <button onclick="App.returnToCatalog()"
+                        class="mb-6 flex items-center text-gray-500 hover:text-brand-600 transition-colors font-medium">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Volver al Catálogo
+                    </button>
+
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+                        <div class="grid grid-cols-1 lg:grid-cols-2">
+                            <!-- Media Content (Video or Image) -->
+                            <div
+                                class="bg-gray-100 p-0 lg:p-8 flex items-center justify-center relative group min-h-[300px]">
+                                <div id="detail-media-container" class="w-full h-full flex items-center justify-center">
+                                    <!-- Content injected by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Info -->
+                            <div class="p-8 md:p-12 flex flex-col justify-center">
+                                <div class="mb-4">
+                                    <span id="detail-category"
+                                        class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                        Categoría
+                                    </span>
+                                </div>
+                                <h2 id="detail-title" class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Título
+                                </h2>
+                                <p id="detail-description" class="text-gray-600 text-lg mb-8 leading-relaxed">
+                                    Descripción</p>
+
+                                <div id="detail-extra-content" class="prose text-gray-500 mb-8">
+                                    <!-- Full content or extra details -->
+                                </div>
+
+                                <button
+                                    class="block w-full bg-brand-600 hover:bg-brand-700 text-white text-center font-bold py-4 px-6 rounded-xl shadow-lg hover:shadow-brand-500/30 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center group">
+                                    <i class="fa-solid fa-share-nodes text-xl mr-3"></i>
+                                    Compartir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Dynamic Footer -->
+    <div id="app-footer"></div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="layout.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

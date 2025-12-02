@@ -1,0 +1,169 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validador Móvil - Kraitt Clone</title>
+<meta name="description" content="Validador Móvil de CFDIs. Verifica tus facturas en cualquier lugar.">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Custom Styles -->
+<link rel="stylesheet" href="styles.css">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    brand: {
+                        50: '#eff6ff',
+                        100: '#dbeafe',
+                        500: '#3b82f6',
+                        600: '#2563eb',
+                        700: '#1d4ed8',
+                        900: '#1e3a8a',
+                    }
+                }
+            }
+        }
+    }
+</script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Dynamic Header -->
+    <div id="app-header"></div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Product Hero -->
+        <section class="bg-white border-b border-gray-100">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div
+                        class="inline-block px-4 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold mb-6">
+                        Movilidad
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                        Validador Móvil de CFDIs
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Lleva el control de tus facturas en tu bolsillo. Escanea, valida y organiza tus CFDIs desde
+                        cualquier dispositivo móvil.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="px-8 py-3 bg-brand-600 text-white rounded-lg font-semibold shadow-lg hover:bg-brand-700 transition-all">
+                            Comprar Ahora - $300.00
+                        </a>
+                        <a href="#detalles"
+                            class="px-8 py-3 bg-white text-gray-700 border border-gray-300 rounded-lg font-semibold hover:bg-gray-50 transition-all">
+                            Ver Características
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div
+                        class="w-full max-w-md bg-gradient-to-br from-green-400 to-teal-500 rounded-2xl p-1 shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <div class="bg-white rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center">
+                            <i class="fas fa-mobile-alt text-9xl text-gray-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="detalles" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-8">¿Por qué elegir el Validador Móvil?</h2>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl">
+                                    <i class="fas fa-infinity"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Sin límite</h3>
+                                    <p class="text-gray-600">Escanea y valida tantos comprobantes como necesites sin
+                                        restricciones.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-xl">
+                                    <i class="fas fa-check-double"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Validación SAT</h3>
+                                    <p class="text-gray-600">Conexión directa para verificar la autenticidad y vigencia
+                                        de cada CFDI.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-red-600 text-xl">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Genera PDFs</h3>
+                                    <p class="text-gray-600">Convierte tus XMLs validados en documentos PDF listos para
+                                        compartir o imprimir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Precio y Requisitos</h3>
+                        <div class="mb-8">
+                            <span class="text-4xl font-bold text-gray-900">$300.00</span>
+                            <span class="text-gray-500">MXN</span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fas fa-check text-brand-600"></i>
+                                Compatible con Android
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fas fa-check text-brand-600"></i>
+                                Requiere cámara para escaneo QR
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fas fa-check text-brand-600"></i>
+                                Conexión a Internet para validación
+                            </li>
+                        </ul>
+                        <div class="mt-8 pt-8 border-t border-gray-200">
+                            <a href="#"
+                                class="block w-full py-3 bg-brand-600 text-white text-center rounded-lg font-bold hover:bg-brand-700 transition-colors">
+                                Comprar Licencia
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Dynamic Footer -->
+    <div id="app-footer"></div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="layout.js"></script>
+</body>
+
+</html>

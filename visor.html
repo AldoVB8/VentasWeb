@@ -1,0 +1,162 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visor Trifásico - Kraitt Clone</title>
+<meta name="description"
+    content="Visor Trifásico de XML. Visualiza, valida y evita fraudes en tus comprobantes fiscales.">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Custom Styles -->
+<link rel="stylesheet" href="styles.css">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    brand: {
+                        50: '#eff6ff',
+                        100: '#dbeafe',
+                        500: '#3b82f6',
+                        600: '#2563eb',
+                        700: '#1d4ed8',
+                        900: '#1e3a8a',
+                    }
+                }
+            }
+        }
+    }
+</script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Dynamic Header -->
+    <div id="app-header"></div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Product Hero -->
+        <section class="bg-white border-b border-gray-100">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div
+                        class="inline-block px-4 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-semibold mb-6">
+                        Seguridad Fiscal
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                        Visor Trifásico de XML
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Protege tu empresa contra facturas falsas. Visualiza, valida y audita tus XMLs en tres niveles
+                        de seguridad.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="px-8 py-3 bg-brand-600 text-white rounded-lg font-semibold shadow-lg hover:bg-brand-700 transition-all">
+                            Comprar - $1,690.00
+                        </a>
+                        <a href="#detalles"
+                            class="px-8 py-3 bg-white text-gray-700 border border-gray-300 rounded-lg font-semibold hover:bg-gray-50 transition-all">
+                            Ver Características
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div
+                        class="w-full max-w-md bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl p-1 shadow-2xl transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <div class="bg-white rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-9xl text-gray-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="detalles" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-8">¿Por qué elegir el Visor Trifásico?</h2>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Visor XML</h3>
+                                    <p class="text-gray-600">Interpreta fácilmente el contenido técnico de cualquier
+                                        archivo XML.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-xl">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Validación SAT</h3>
+                                    <p class="text-gray-600">Confirma que el comprobante esté registrado y vigente en
+                                        los servidores del SAT.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center text-red-600 text-xl">
+                                    <i class="fas fa-ban"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Evita fraudes</h3>
+                                    <p class="text-gray-600">Detecta EFOS (Empresas Facturadoras de Operaciones
+                                        Simuladas) automáticamente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Inversión</h3>
+                        <div class="mb-8">
+                            <span class="text-4xl font-bold text-gray-900">$1,690.00</span>
+                            <span class="text-gray-500">MXN</span>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-4">Requisitos del Sistema:</h4>
+                        <ul class="space-y-2 mb-6 text-sm text-gray-600">
+                            <li>• Windows 7, 8, 10, 11</li>
+                            <li>• .NET Framework 4.5+</li>
+                            <li>• Conexión a Internet</li>
+                        </ul>
+                        <div class="mt-8 pt-8 border-t border-gray-200">
+                            <a href="#"
+                                class="block w-full py-3 bg-brand-600 text-white text-center rounded-lg font-bold hover:bg-brand-700 transition-colors">
+                                Adquirir Licencia
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Dynamic Footer -->
+    <div id="app-footer"></div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="layout.js"></script>
+</body>
+
+</html>

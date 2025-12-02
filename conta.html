@@ -1,0 +1,202 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFacil Conta - Kraitt Clone</title>
+<meta name="description" content="SFacil Conta-Fiscal. Genera tus pólizas y cumple con la Contabilidad Electrónica.">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Custom Styles -->
+<link rel="stylesheet" href="styles.css">
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+                colors: {
+                    brand: {
+                        50: '#eff6ff',
+                        100: '#dbeafe',
+                        500: '#3b82f6',
+                        600: '#2563eb',
+                        700: '#1d4ed8',
+                        900: '#1e3a8a',
+                    }
+                }
+            }
+        }
+    }
+</script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Dynamic Header -->
+    <div id="app-header"></div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Product Hero -->
+        <section class="bg-white border-b border-gray-100">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div
+                        class="inline-block px-4 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold mb-6">
+                        Sistema SFacil
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                        SFacil Conta-Fiscal
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Ahorra tiempo al generar tus pólizas a partir de tus XML. Cumple al 100% con la Contabilidad
+                        Electrónica del SAT.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#precios"
+                            class="px-8 py-3 bg-brand-600 text-white rounded-lg font-semibold shadow-lg hover:bg-brand-700 transition-all">
+                            Ver Precios
+                        </a>
+                        <a href="#detalles"
+                            class="px-8 py-3 bg-white text-gray-700 border border-gray-300 rounded-lg font-semibold hover:bg-gray-50 transition-all">
+                            Ver Características
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div
+                        class="w-full max-w-md bg-gradient-to-br from-indigo-600 to-purple-500 rounded-2xl p-1 shadow-2xl transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <div class="bg-white rounded-xl overflow-hidden h-64 md:h-80 flex items-center justify-center">
+                            <i class="fas fa-calculator text-9xl text-gray-200"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="detalles" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-20">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-8">Características Principales</h2>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl">
+                                    <i class="fas fa-magic"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Cálculo Automatizado</h3>
+                                    <p class="text-gray-600">Calcula automáticamente Pagos Provisionales y Declaración
+                                        Anual a partir de tus pólizas.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-xl">
+                                    <i class="fas fa-list-ul"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Catálogos Completos</h3>
+                                    <p class="text-gray-600">Incluye Catálogos de Cuentas con equivalencias al Catálogo
+                                        de Códigos Agrupadores del SAT.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-xl">
+                                    <i class="fas fa-file-import"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Generación de Pólizas</h3>
+                                    <p class="text-gray-600">Genera automáticamente pólizas a partir de XML de compras,
+                                        ventas y nóminas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Requisitos del Sistema</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fas fa-desktop text-brand-600"></i>
+                                Windows 7, 8, 10, 11
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fas fa-microchip text-brand-600"></i>
+                                Procesador: 1.5 GHz
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fas fa-memory text-brand-600"></i>
+                                RAM: 4GB
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-700">
+                                <i class="fas fa-hdd text-brand-600"></i>
+                                Espacio: 100MB o superior
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pricing -->
+                <div id="precios" class="text-center">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-12">Planes Disponibles</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Micro -->
+                        <div
+                            class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+                            <h3 class="text-xl font-bold text-gray-500 mb-4">MICRO</h3>
+                            <div class="text-4xl font-bold text-gray-900 mb-6">$4,065.24</div>
+                            <a href="#"
+                                class="block w-full py-3 bg-white border-2 border-brand-600 text-brand-600 rounded-lg font-bold hover:bg-brand-50 transition-colors">Elegir
+                                Plan</a>
+                        </div>
+                        <!-- Plus -->
+                        <div
+                            class="bg-white rounded-2xl p-8 shadow-xl border-2 border-brand-500 transform scale-105 z-10">
+                            <div
+                                class="absolute top-0 right-0 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">
+                                POPULAR</div>
+                            <h3 class="text-xl font-bold text-brand-600 mb-4">PLUS</h3>
+                            <div class="text-4xl font-bold text-gray-900 mb-6">$9,103.60</div>
+                            <a href="#"
+                                class="block w-full py-3 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 transition-colors">Elegir
+                                Plan</a>
+                        </div>
+                        <!-- Red 2 -->
+                        <div
+                            class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+                            <h3 class="text-xl font-bold text-gray-500 mb-4">RED 2</h3>
+                            <div class="text-4xl font-bold text-gray-900 mb-6">$13,655.39</div>
+                            <p class="text-sm text-gray-500 mb-6">Soporte para 1 estación + 1 servidor</p>
+                            <a href="#"
+                                class="block w-full py-3 bg-white border-2 border-brand-600 text-brand-600 rounded-lg font-bold hover:bg-brand-50 transition-colors">Elegir
+                                Plan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Dynamic Footer -->
+    <div id="app-footer"></div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="layout.js"></script>
+</body>
+
+</html>
